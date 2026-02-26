@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .background {
+            background-color: black;
+            border-radius: 3%;
+            height: 480px;
+            width: 420px;
+            margin-top: 50px;
+            box-shadow: 10px 10px 15px 1px #414143;
+            border: 2px solid black;
+        }
+
+        .back-screen {
+            margin-top: 30px;
+            border-radius: 15px;
+            height: 65px;
+            width: 350px;
+            font-size: 40px;
+            text-align: right;
+            border: 1px solid black;
+        }
+
+        .main {
+            display: flex;
+            justify-content: center;
+        }
+
+        .button-main {
+            display: flex;
+            justify-content: space-evenly;
+        }
+
+        button {
+            background-color: white;
+            border: 1px solid black;
+            border-radius: 15px;
+            font-size: 30px;
+            height: 58px;
+            width: 55px;
+            margin-top: 20px;
+        }
+
+        .keyboard {
+            margin-top: 30px;
+            background-color: #414143;
+            height: 352.5px;
+            width: 420.5px;
+            border-radius: 10px;
+        }
+
+        .y {
+            background-color: #F7941D;
+            color: white
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background">
+        <div class="main">
+            <input type="text" class="back-screen" id="first">
+        </div>
+
+        <div class="keyboard">
+            <div class="button-main">
+                <button onclick="b(7)">7</button>
+                <button onclick="b(8)">8</button>
+                <button onclick="b(9)">9</button>
+                <button onclick="b('*')">×</button>
+            </div>
+
+            <div class="button-main">
+                <button onclick="b(4)">4</button>
+                <button onclick="b(5)">5</button>
+                <button onclick="b(6)">6</button>
+                <button onclick="b('/')">÷</button>
+            </div>
+
+            <div class="button-main">
+                <button onclick="b(1)">1</button>
+                <button onclick="b(2)">2</button>
+                <button onclick="b(3)">3</button>
+                <button onclick="b('-')">-</button>
+            </div>
+
+            <div class="button-main">
+                <button onclick="b(0)">0</button>
+                <button onclick="b('.')">.</button>
+                <button onclick="button1()" class="y">=</button>
+                <button onclick="b('+')" class="y">+</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let first = document.getElementById("first");
+
+        function b(a) {
+            first.value = first.value + a;
+        }
+        function button1(){
+            first.value=eval(first.value)
+        }
+    </script>
+
+</body>
+</html>
